@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>cost_analysis_report</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.2.0/github-markdown-light.css" />
+</head>
+<body>
+<h1 id="rag-implementation-solution-cost-analysis-estimate-report">RAG
+Implementation Solution Cost Analysis Estimate Report</h1>
+<h2 id="service-overview">Service Overview</h2>
+<p>RAG Implementation Solution is a fully managed, serverless service
+that allows you to This project uses multiple AWS services.. This
+service follows a pay-as-you-go pricing model, making it cost-effective
+for various workloads.</p>
+<h2 id="pricing-model">Pricing Model</h2>
+<p>This cost analysis estimate is based on the following pricing model:
+- <strong>ON DEMAND</strong> pricing (pay-as-you-go) unless otherwise
+specified - Standard service configurations without reserved capacity or
+savings plans - No caching or optimization techniques applied</p>
+<h2 id="assumptions">Assumptions</h2>
+<ul>
+<li>Using Amazon Kendra Developer Edition for prototype/development</li>
+<li>Claude 3.5 Haiku model for cost-effective text generation</li>
+<li>Local development environment (no CloudFront or production
+hosting)</li>
+<li>Moderate usage patterns for development and testing</li>
+<li>Document corpus size under 10GB</li>
+<li>Average query response time requirements are not critical</li>
+<li>No high availability or multi-region requirements</li>
+</ul>
+<h2 id="limitations-and-exclusions">Limitations and Exclusions</h2>
+<ul>
+<li>Data transfer costs between AWS services (minimal for single
+region)</li>
+<li>Development tools and IDE costs</li>
+<li>Local development server costs</li>
+<li>AWS CDK deployment costs (minimal)</li>
+<li>Backup and disaster recovery costs</li>
+<li>Monitoring and logging costs beyond basic CloudWatch</li>
+<li>Custom domain and SSL certificate costs</li>
+<li>Third-party integrations or APIs</li>
+</ul>
+<h2 id="cost-breakdown">Cost Breakdown</h2>
+<h3 id="unit-pricing-details">Unit Pricing Details</h3>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 29%" />
+<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Resource Type</th>
+<th>Unit</th>
+<th>Price</th>
+<th>Free Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amazon Kendra Developer Edition</td>
+<td>Base Capacity</td>
+<td>hour</td>
+<td>$1.125</td>
+<td>No free tier available for Kendra</td>
+</tr>
+<tr class="even">
+<td>Amazon Bedrock - Claude 3.5 Haiku</td>
+<td>Input Tokens</td>
+<td>1,000 tokens</td>
+<td>$0.0008</td>
+<td>No free tier for Bedrock foundation models</td>
+</tr>
+<tr class="odd">
+<td>Amazon Bedrock - Claude 3.5 Haiku</td>
+<td>Output Tokens</td>
+<td>1,000 tokens</td>
+<td>$0.004</td>
+<td>No free tier for Bedrock foundation models</td>
+</tr>
+<tr class="even">
+<td>AWS Lambda</td>
+<td>Requests</td>
+<td>1,000,000 requests</td>
+<td>$0.20</td>
+<td>First 12 months: 1M requests/month and 400,000 GB-seconds free</td>
+</tr>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>Compute</td>
+<td>GB-second</td>
+<td>$0.0000166667</td>
+<td>First 12 months: 1M requests/month and 400,000 GB-seconds free</td>
+</tr>
+<tr class="even">
+<td>Amazon S3</td>
+<td>Storage</td>
+<td>GB per month</td>
+<td>$0.023</td>
+<td>First 12 months: 5GB storage, 20,000 GET, 2,000 PUT requests
+free</td>
+</tr>
+<tr class="odd">
+<td>Amazon S3</td>
+<td>Get Requests</td>
+<td>1,000 requests</td>
+<td>$0.0004</td>
+<td>First 12 months: 5GB storage, 20,000 GET, 2,000 PUT requests
+free</td>
+</tr>
+<tr class="even">
+<td>Amazon S3</td>
+<td>Put Requests</td>
+<td>1,000 requests</td>
+<td>$0.005</td>
+<td>First 12 months: 5GB storage, 20,000 GET, 2,000 PUT requests
+free</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cost-calculation">Cost Calculation</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 16%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Usage</th>
+<th>Calculation</th>
+<th>Monthly Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amazon Kendra Developer Edition</td>
+<td>24/7 operation for development and testing with document indexing
+(Hours Per Month: 720 hours (24/7 operation))</td>
+<td>$1.125/hour × 720 hours = $810.00 per month</td>
+<td>$810.00</td>
+</tr>
+<tr class="even">
+<td>Amazon Bedrock - Claude 3.5 Haiku</td>
+<td>Processing 500K input tokens and 250K output tokens per month (Input
+Tokens: 500,000 tokens, Output Tokens: 250,000 tokens)</td>
+<td>$0.0008/1K × 500K input tokens + $0.004/1K × 250K output tokens =
+$0.40 + $1.00 = $1.40</td>
+<td>$1.40</td>
+</tr>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>5,000 requests per month with 512 MB memory, 2 second average
+duration (Requests: 5,000 requests, Compute: 5,000 requests × 2s × 0.5GB
+= 5,000 GB-seconds)</td>
+<td>Within free tier limits - $0.00 for first 12 months, then
+$0.21/month</td>
+<td>$0.21</td>
+</tr>
+<tr class="even">
+<td>Amazon S3</td>
+<td>10 GB document storage, 10,000 GET requests, 1,000 PUT requests per
+month (Storage: 10 GB, Get Requests: 10,000 requests, Put Requests:
+1,000 requests)</td>
+<td>$0.023 × 5GB (excess) + $0.0004 × 0 (within free tier) + $0.005 × 0
+(within free tier) = $0.115 for first 12 months, then $0.46/month</td>
+<td>$0.46</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>All services</strong></td>
+<td><strong>Sum of all calculations</strong></td>
+<td><strong>$812.07/month</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="free-tier">Free Tier</h3>
+<p>Free tier information by service: - <strong>Amazon Kendra Developer
+Edition</strong>: No free tier available for Kendra - <strong>Amazon
+Bedrock - Claude 3.5 Haiku</strong>: No free tier for Bedrock foundation
+models - <strong>AWS Lambda</strong>: First 12 months: 1M requests/month
+and 400,000 GB-seconds free - <strong>Amazon S3</strong>: First 12
+months: 5GB storage, 20,000 GET, 2,000 PUT requests free</p>
+<h2 id="cost-scaling-with-usage">Cost Scaling with Usage</h2>
+<p>The following table illustrates how cost estimates scale with
+different usage levels:</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Low Usage</th>
+<th>Medium Usage</th>
+<th>High Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amazon Kendra Developer Edition</td>
+<td>$405/month</td>
+<td>$810/month</td>
+<td>$1620/month</td>
+</tr>
+<tr class="even">
+<td>Amazon Bedrock - Claude 3.5 Haiku</td>
+<td>$0/month</td>
+<td>$1/month</td>
+<td>$2/month</td>
+</tr>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>$0/month</td>
+<td>$0/month</td>
+<td>$0/month</td>
+</tr>
+<tr class="even">
+<td>Amazon S3</td>
+<td>$0/month</td>
+<td>$0/month</td>
+<td>$0/month</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-cost-factors">Key Cost Factors</h3>
+<ul>
+<li><strong>Amazon Kendra Developer Edition</strong>: 24/7 operation for
+development and testing with document indexing</li>
+<li><strong>Amazon Bedrock - Claude 3.5 Haiku</strong>: Processing 500K
+input tokens and 250K output tokens per month</li>
+<li><strong>AWS Lambda</strong>: 5,000 requests per month with 512 MB
+memory, 2 second average duration</li>
+<li><strong>Amazon S3</strong>: 10 GB document storage, 10,000 GET
+requests, 1,000 PUT requests per month</li>
+</ul>
+<h2 id="projected-costs-over-time">Projected Costs Over Time</h2>
+<p>The following projections show estimated monthly costs over a
+12-month period based on different growth patterns:</p>
+<p>Base monthly cost calculation:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Monthly Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amazon Kendra Developer Edition</td>
+<td>$810.00</td>
+</tr>
+<tr class="even">
+<td>Amazon Bedrock - Claude 3.5 Haiku</td>
+<td>$1.40</td>
+</tr>
+<tr class="odd">
+<td>AWS Lambda</td>
+<td>$0.21</td>
+</tr>
+<tr class="even">
+<td>Amazon S3</td>
+<td>$0.46</td>
+</tr>
+<tr class="odd">
+<td><strong>Total Monthly Cost</strong></td>
+<td><strong>$812</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Growth Pattern</th>
+<th>Month 1</th>
+<th>Month 3</th>
+<th>Month 6</th>
+<th>Month 12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Steady</td>
+<td>$812/mo</td>
+<td>$812/mo</td>
+<td>$812/mo</td>
+<td>$812/mo</td>
+</tr>
+<tr class="even">
+<td>Moderate</td>
+<td>$812/mo</td>
+<td>$895/mo</td>
+<td>$1036/mo</td>
+<td>$1388/mo</td>
+</tr>
+<tr class="odd">
+<td>Rapid</td>
+<td>$812/mo</td>
+<td>$982/mo</td>
+<td>$1307/mo</td>
+<td>$2316/mo</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Steady: No monthly growth (1.0x)</li>
+<li>Moderate: 5% monthly growth (1.05x)</li>
+<li>Rapid: 10% monthly growth (1.1x)</li>
+</ul>
+<h2 id="detailed-cost-analysis">Detailed Cost Analysis</h2>
+<h3 id="pricing-model-1">Pricing Model</h3>
+<p>ON DEMAND</p>
+<h3 id="exclusions">Exclusions</h3>
+<ul>
+<li>Data transfer costs between AWS services (minimal for single
+region)</li>
+<li>Development tools and IDE costs</li>
+<li>Local development server costs</li>
+<li>AWS CDK deployment costs (minimal)</li>
+<li>Backup and disaster recovery costs</li>
+<li>Monitoring and logging costs beyond basic CloudWatch</li>
+<li>Custom domain and SSL certificate costs</li>
+<li>Third-party integrations or APIs</li>
+</ul>
+<h3 id="recommendations">Recommendations</h3>
+<h2 id="cost-optimization-recommendations">Cost Optimization
+Recommendations</h2>
+<h3 id="immediate-actions">Immediate Actions</h3>
+<ul>
+<li>Right-size resources based on actual usage patterns</li>
+<li>Implement cost allocation tags to track spending by component</li>
+<li>Set up AWS Budgets alerts to monitor costs</li>
+</ul>
+<h3 id="best-practices">Best Practices</h3>
+<ul>
+<li>Regularly review and analyze cost patterns with AWS Cost
+Explorer</li>
+<li>Consider reserved capacity options for predictable workloads</li>
+<li>Implement automated scaling based on demand</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>By following the recommendations in this report, you can optimize
+your RAG Implementation Solution costs while maintaining performance and
+reliability. Regular monitoring and adjustment of your usage patterns
+will help ensure cost efficiency as your workload evolves.</p>
+</body>
+</html>
